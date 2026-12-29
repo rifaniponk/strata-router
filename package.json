@@ -1,0 +1,42 @@
+{
+  "name": "strata-router",
+  "version": "1.0.0",
+  "description": "Multi-GPU Strata Smart Router, Work-Conserving Queue Scheduler & Desktop Control Center with Built-In Chat and Live Browser Preview",
+  "license": "MIT",
+  "author": "Rifan <rifaniponk@users.noreply.github.com>",
+  "keywords": [
+    "strata",
+    "llm",
+    "smart-router",
+    "multi-gpu",
+    "openai-proxy",
+    "anthropic-proxy",
+    "kv-cache",
+    "electron",
+    "coding-agent"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "electron/main.js",
+  "scripts": {
+    "dev:ui": "vite",
+    "build:ui": "vite build",
+    "start:server": "node server/standalone.js",
+    "start": "electron .",
+    "build": "vite build",
+    "test": "node tests/router-unit.test.js",
+    "test:live": "node tests/live-dual-gpu-stress.js",
+    "install:desktop": "./install.sh"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.4.1",
+    "electron": "^35.2.0",
+    "vite": "^6.3.5"
+  }
+}

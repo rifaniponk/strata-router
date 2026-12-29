@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <!-- Squircle obsidian backdrop -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#131c31"/>
+      <stop offset="48%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#04070f"/>
+    </linearGradient>
+
+    <!-- Subtle top sheen -->
+    <radialGradient id="topGlow" cx="50%" cy="14%" r="58%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#6366f1" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#04070f" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Bottom dual ambient glow -->
+    <radialGradient id="leftGlow" cx="28%" cy="74%" r="34%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rightGlow" cx="72%" cy="74%" r="34%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Rim gradient -->
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.65"/>
+    </linearGradient>
+
+    <!-- Core hex gradient -->
+    <linearGradient id="coreFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+
+    <!-- Left cyan path gradient -->
+    <linearGradient id="cyanPath" x1="50%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+
+    <!-- Right emerald path gradient -->
+    <linearGradient id="emeraldPath" x1="50%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+
+    <!-- Chip surface gradient -->
+    <linearGradient id="chipBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1a2742"/>
+      <stop offset="100%" stop-color="#0c1322"/>
+    </linearGradient>
+
+    <!-- Soft neon glow filters -->
+    <filter id="glowCyan" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="squircleClip">
+      <rect x="24" y="24" width="464" height="464" rx="108" ry="108"/>
+    </clipPath>
+  </defs>
+
+  <!-- Main Squircle Tile -->
+  <g clip-path="url(#squircleClip)">
+    <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#bgGrad)"/>
+    <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#topGlow)"/>
+    <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#leftGlow)"/>
+    <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#rightGlow)"/>
+
+    <!-- Subtle Strata architectural horizontal bands -->
+    <g opacity="0.14" stroke="#94a3b8" stroke-width="1.5">
+      <line x1="60" y1="146" x2="452" y2="146"/>
+      <line x1="60" y1="224" x2="452" y2="224"/>
+      <line x1="60" y1="302" x2="452" y2="302"/>
+      <line x1="60" y1="380" x2="452" y2="380"/>
+    </g>
+
+    <!-- Top highlight bevel -->
+    <path d="M 132 28 L 380 28" stroke="#ffffff" stroke-opacity="0.22" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Squircle metallic border -->
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="none" stroke="url(#rimGrad)" stroke-width="5"/>
+
+  <!-- Dual Routing Pathways (outer glow + crisp core) -->
+  <g filter="url(#glowCyan)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left Cyan Branch -->
+    <path d="M 244 174 C 244 228, 152 214, 152 292" stroke="url(#cyanPath)" stroke-width="15"/>
+    <!-- Right Emerald Branch -->
+    <path d="M 268 174 C 268 228, 360 214, 360 292" stroke="url(#emeraldPath)" stroke-width="15"/>
+  </g>
+  <!-- Crisp bright inner fiber highlights -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 244 174 C 244 228, 152 214, 152 292" stroke="#e0f2fe" stroke-opacity="0.72" stroke-width="4"/>
+    <path d="M 268 174 C 268 228, 360 214, 360 292" stroke="#d1fae5" stroke-opacity="0.72" stroke-width="4"/>
+  </g>
+
+  <!-- Central Top Router Core (Hexagon) -->
+  <g filter="url(#glowSoft)">
+    <polygon
+      points="256,74 312,106 312,170 256,202 200,170 200,106"
+      fill="#0d1629"
+      stroke="url(#coreFill)"
+      stroke-width="10"
+      stroke-linejoin="round"
+    />
+    <!-- Inner luminous diamond core -->
+    <polygon
+      points="256,108 282,138 256,168 230,138"
+      fill="url(#coreFill)"
+    />
+    <circle cx="256" cy="138" r="10" fill="#ffffff" opacity="0.92"/>
+  </g>
+
+  <!-- Left GPU 0 Compute Module (Cyan) -->
+  <g transform="translate(82, 294)">
+    <!-- Chip pins top/bottom -->
+    <g stroke="#38bdf8" stroke-width="6" stroke-linecap="round" opacity="0.75">
+      <line x1="36" y1="126" x2="36" y2="142"/>
+      <line x1="70" y1="126" x2="70" y2="142"/>
+      <line x1="104" y1="126" x2="104" y2="142"/>
+      <line x1="-14" y1="36" x2="0" y2="36"/>
+      <line x1="-14" y1="64" x2="0" y2="64"/>
+      <line x1="-14" y1="92" x2="0" y2="92"/>
+    </g>
+    <rect x="0" y="0" width="140" height="124" rx="26" fill="url(#chipBg)" stroke="#38bdf8" stroke-width="8"/>
+    <!-- Inner Silicon Die -->
+    <rect x="24" y="24" width="92" height="76" rx="14" fill="#071222" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="3"/>
+    <!-- Stacked Strata compute bars inside die -->
+    <rect x="38" y="40" width="64" height="11" rx="5.5" fill="#38bdf8"/>
+    <rect x="38" y="57" width="46" height="11" rx="5.5" fill="#7dd3fc" opacity="0.85"/>
+    <rect x="38" y="74" width="56" height="11" rx="5.5" fill="#38bdf8" opacity="0.65"/>
+  </g>
+
+  <!-- Right GPU 1 Compute Module (Emerald) -->
+  <g transform="translate(290, 294)">
+    <!-- Chip pins -->
+    <g stroke="#34d399" stroke-width="6" stroke-linecap="round" opacity="0.75">
+      <line x1="36" y1="126" x2="36" y2="142"/>
+      <line x1="70" y1="126" x2="70" y2="142"/>
+      <line x1="104" y1="126" x2="104" y2="142"/>
+      <line x1="140" y1="36" x2="154" y2="36"/>
+      <line x1="140" y1="64" x2="154" y2="64"/>
+      <line x1="140" y1="92" x2="154" y2="92"/>
+    </g>
+    <rect x="0" y="0" width="140" height="124" rx="26" fill="url(#chipBg)" stroke="#34d399" stroke-width="8"/>
+    <!-- Inner Silicon Die -->
+    <rect x="24" y="24" width="92" height="76" rx="14" fill="#061614" stroke="#34d399" stroke-opacity="0.45" stroke-width="3"/>
+    <!-- Stacked Strata compute bars inside die -->
+    <rect x="38" y="40" width="64" height="11" rx="5.5" fill="#34d399"/>
+    <rect x="38" y="57" width="52" height="11" rx="5.5" fill="#6ee7b7" opacity="0.85"/>
+    <rect x="38" y="74" width="44" height="11" rx="5.5" fill="#34d399" opacity="0.65"/>
+  </g>
+
+  <!-- Subtle bridge dot between GPUs (smart balance indicator) -->
+  <line x1="226" y1="356" x2="286" y2="356" stroke="#818cf8" stroke-width="4" stroke-dasharray="6 7" stroke-linecap="round" opacity="0.6"/>
+</svg>

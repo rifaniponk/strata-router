@@ -1,0 +1,13 @@
+# Dependencies & build output
+node_modules/
+dist-ui/
+
+# Runtime state, API keys, generated worker configs & logs
+data/
+*.log
+.env
+.env.*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
